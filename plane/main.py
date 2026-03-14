@@ -3,11 +3,6 @@ import zmq
 from plane.CommsClient import CommsClient
 
 
-def main():
-    comms.send_message("hello")
-    img = read_image()
-    comms.send_image(img)
-    comms.send_message_and_image("SOME DATA",img)
 
 def read_image():
     with open("data/img1.jpg", "rb") as image:

@@ -67,7 +67,7 @@ def index():
             {% for img in images %}
             <div class="card">
                 <img src="/images/{{ img }}">
-                <a href ="/images/{{ img }}">asdsdgwasxdsd</a>
+                <a href ="/images/{{ img }}">open</a>
             </div>
             {% endfor %}
         </div>
