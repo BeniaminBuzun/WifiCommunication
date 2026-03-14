@@ -3,25 +3,27 @@ import zmq
 import time
 class CommsServer():
 
-    def __init__(self):
+    def __init__(self,ip,port):
         self.context = zmq.Context()
         self.receiver = self.context.socket(zmq.PULL)
-        self.receiver.bind("tcp://localhost:5555")
+        self.address = 'tcp://%s:%d'%(ip,port)
+        self.receiver.bind(self.address)
 
-    def recive(self):
+    def recive(self,messages):
         parts = self.receiver.recv_multipart()
         metadata = json.loads(parts[0])
 
         if metadata["type"] == "both":
-            print(parts[1].decode('utf-8'))
+            messages.append(parts[1].decode('utf-8'))
             timestamp = time.strftime("%Y%m%d-%H%M%S")
             with open(f"data/recived_{timestamp}.jpg", "wb") as f:
                 f.write(parts[2])
+                print(f"saved image as {timestamp}")
 
         elif metadata["type"] == "text":
-            print(parts[1].decode('utf-8'))
-
+            messages.append(parts[1].decode('utf-8'))
         elif metadata["type"] == "img":
             timestamp = time.strftime("%Y%m%d-%H%M%S")
             with open(f"data/recived_{timestamp}.jpg", "wb") as f:
                 f.write(parts[1])
+                print(f"saved image as {timestamp}")

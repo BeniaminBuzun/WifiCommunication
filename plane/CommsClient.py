@@ -3,10 +3,11 @@ import json
 import zmq
 
 class CommsClient():
-    def __init__(self):
+    def __init__(self,ip,port):
         self.context = zmq.Context()
         self.sender = self.context.socket(zmq.PUSH)
-        self.sender.connect("tcp://localhost:5555")
+        self.address = 'tcp://%s:%d'%(ip,port)
+        self.sender.connect(self.address)
 
     def send_message(self,text):
         metadata = {
